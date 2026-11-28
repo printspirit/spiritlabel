@@ -194,10 +194,13 @@ class DoPrint extends React.Component {
                 if (finish) finish()
 		        break;
 			}
+			
+			vars = { ...vars };  //避免污染
 		    
 		    let copies = 1
 		    if ('$copies' in vars) {
-		    	copies=parseInt(vars['$copies'])||1
+		    	copies = parseInt(vars['$copies'])||1
+		    	copies = Math.max(1, Math.min(copies, 999));  // 上限保护
 		    	delete vars['$copies']
 		    }
 		    
@@ -211,6 +214,7 @@ class DoPrint extends React.Component {
 					p.close();
 		            w.close();
 		            W.alert(e);
+		            running = false;
 		            break;
 				}
 				//await timewait();
