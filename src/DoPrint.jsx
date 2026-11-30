@@ -189,9 +189,9 @@ class DoPrint extends React.Component {
 		while(running) {
 		    let vars=getVars(i);
 		    if (vars===null) {
-                await p.closeWait();
-                w.close();
-                if (finish) finish()
+			await p.closeWait();
+			w.close();
+                	if (finish) finish()
 		        break;
 			}
 			
@@ -211,7 +211,7 @@ class DoPrint extends React.Component {
 				try {
 					await p.PrintLabel(tpid, vars);
 				}catch(e){
-					await p.closeWait();
+					p.close();
 		            w.close();
 		            W.alert(e);
 		            running = false;
